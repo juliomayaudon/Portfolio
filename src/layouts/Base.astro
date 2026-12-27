@@ -1,82 +1,85 @@
 ---
 import '../styles/global.css';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import '../styles/profiles.css';
 
 interface Props {
-  title?: string;
-  description?: string;
+  page: {
+    lang: string;
+    title: string;
+    description: string;
+    html: string;
+    path?: string;
+    other?: string;
+    canonical?: string;
+  };
 }
-const {
-  title = 'Julio Mayaudon - RevOps, Automation & GTM',
-  description = 'RevOps and automation for B2B SaaS. I design GTM and ABM strategy, integrate and architect CRMs, and build the automations and custom software behind revenue operations.',
-} = Astro.props;
+const { page } = Astro.props;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const english = page.path && (page.lang === 'en' ? page.path : page.other);
+const spanish = page.path && (page.lang === 'es' ? page.path : page.other);
 ---
 <!doctype html>
-<html lang="en" data-lang="en" data-style="minimal">
+<html lang={page.lang} data-lang={page.lang} data-style="minimal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <title>{page.title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <!-- Apply saved language before paint to avoid a flash. Style is fixed to minimal. -->
+    {page.path && page.canonical ? (
+      <Fragment>
+        <meta name="description" content={page.description} />
+        <link rel="canonical" href={abs(page.canonical)} />
+        <link rel="alternate" hreflang="en" href={abs(english!)} />
+        <link rel="alternate" hreflang="es" href={abs(spanish!)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={page.title} />
+        <meta property="og:description" content={page.description} />
+        <meta property="og:url" content={abs(page.path)} />
+        <meta property="og:image" content={abs('/img/julio.jpg')} />
+        <meta name="twitter:card" content="summary" />
+      </Fragment>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <noscript>
+      <style is:inline>
+        .xfold { grid-template-rows: 1fr !important; visibility: visible !important; }
+        #wholist { display: grid !important; }
+      </style>
+    </noscript>
     <script is:inline>
-      (function () {
-        try {
-          var l = localStorage.getItem('pf-lang') || 'en';
-          var r = document.documentElement;
-          r.setAttribute('data-lang', l);
-          r.setAttribute('lang', l);
-        } catch (e) {}
-      })();
+      // Lists that open one item at a time are an accordion on phones and a list with a panel on wide
+      // screens. This runs before the first paint, and again when the window crosses the limit.
+      window.arrangeTabs = function (root) {
+        var wide = matchMedia('(min-width:821px)').matches;
+        root.querySelectorAll('.xp').forEach(function (x) {
+          if (!!x.querySelector('.xl') === wide) return;
+          var buttons = [...x.querySelectorAll('button')];
+          var panels = [...x.querySelectorAll('.xpanel')];
+          var add = function (parent, cls, children) {
+            var e = document.createElement(cls === 'xmark' ? 'i' : 'div');
+            if (cls) e.className = cls;
+            e.append(...children);
+            parent.append(e);
+            return e;
+          };
+          x.textContent = '';
+          if (wide) {
+            add(x, 'xl', []).append(add(x, 'xmark', []), ...buttons);
+            add(x, 'xps', panels);
+          } else {
+            buttons.forEach(function (b, i) {
+              var item = add(x, 'xitem', [b]);
+              add(add(item, 'xfold' + (b.classList.contains('on') ? ' on' : ''), []), '', [panels[i]]);
+            });
+          }
+        });
+      };
     </script>
   </head>
   <body>
-    <Nav />
-    <main>
-      <slot />
-    </main>
-    <Footer />
-
-    <script is:inline>
-      function toggleLang() {
-        var r = document.documentElement;
-        var next = r.getAttribute('data-lang') === 'en' ? 'es' : 'en';
-        r.setAttribute('data-lang', next);
-        r.setAttribute('lang', next);
-        try { localStorage.setItem('pf-lang', next); } catch (e) {}
-        syncToggles();
-      }
-      function toggleMenu() {
-        var nav = document.querySelector('nav');
-        if (!nav) return;
-        var open = nav.getAttribute('data-open') === 'true';
-        nav.setAttribute('data-open', open ? 'false' : 'true');
-        var btn = nav.querySelector('.navtoggle');
-        if (btn) btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      }
-      window.toggleMenu = toggleMenu;
-      document.addEventListener('click', function (e) {
-        var nav = document.querySelector('nav');
-        if (!nav || nav.getAttribute('data-open') !== 'true') return;
-        var t = e.target;
-        if (t.closest('.navlinks a') || t.closest('.nav-right a')) {
-          nav.setAttribute('data-open', 'false');
-          var btn = nav.querySelector('.navtoggle');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-      function syncToggles() {
-        var r = document.documentElement;
-        var lang = r.getAttribute('data-lang');
-        var le = document.getElementById('t-en'), ls = document.getElementById('t-es');
-        if (le) le.classList.toggle('on', lang === 'en');
-        if (ls) ls.classList.toggle('on', lang === 'es');
-      }
-      window.toggleLang = toggleLang;
-      document.addEventListener('DOMContentLoaded', syncToggles);
-      syncToggles();
-    </script>
+    <div id="app" set:html={page.html} />
+    <script is:inline>arrangeTabs(document);</script>
+    <script>import '../scripts/site.js';</script>
   </body>
 </html>

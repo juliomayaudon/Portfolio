@@ -1,0 +1,321 @@
+// Every text is [Spanish, English].
+// Full stack: [name, heading, intro, tools, where it was used]. SORD sets the order per profile.
+export const fullStack = {
+  report: [
+    ['Datos y reporting', 'Data and reporting'],
+    ['El avance, en números que todos entienden', 'Progress, in numbers everyone understands'],
+    [
+      'Armo los reportes que usan dirección y cliente para decidir, con datos que se actualizan solos.',
+      'I build the reports that leadership and clients use to decide, with data that updates on its own.',
+    ],
+    [
+      'Power BI',
+      ['HubSpot', ['Reportes de pipeline y de cada cliente', 'Pipeline and per-client reports']],
+      ['Google Sheets', ['Seguimiento compartido con el cliente', 'Tracking shared with the client']],
+      'SQL',
+    ],
+    'Kalungi, Quash',
+  ],
+  tech: [
+    ['Base técnica', 'Technical background'],
+    ['Para hablar con ingeniería en su idioma', 'To speak engineering’s language'],
+    [
+      'Programo mis propias herramientas, así que puedo revisar una integración o estimar un cambio con criterio.',
+      'I code my own tools, so I can review an integration or estimate a change with good judgment.',
+    ],
+    [
+      'Git',
+      ['GitHub', ['Revisar cambios y versiones', 'Reviewing changes and versions']],
+      'REST APIs',
+      ['Python', ['Scripts, integraciones y backend', 'Scripts, integrations and backend']],
+      'PostgreSQL',
+      'Railway',
+    ],
+    'ABM Tool, PSO Hub, Meduco',
+  ],
+  front: [
+    ['Frontend', 'Frontend'],
+    ['Lo que ve y usa la persona', 'What people see and use'],
+    [
+      'React con TypeScript en las aplicaciones más grandes, y Next.js cuando la web pública también importa.',
+      'React with TypeScript in the larger applications, and Next.js when the public site matters too.',
+    ],
+    ['React', 'TypeScript', 'JavaScript', 'Next.js', 'Tailwind', 'Vite'],
+    'ABM Tool, PSO Hub, Meduco, Graviny, Acopio Venezuela',
+  ],
+  back: [
+    ['Backend', 'Backend'],
+    ['La lógica, los permisos y las reglas', 'Logic, permissions and rules'],
+    [
+      'Python con FastAPI para las herramientas con más lógica, y PHP cuando el proyecto vive en un hosting compartido.',
+      'Python with FastAPI for tools with more logic, and PHP when the project lives on shared hosting.',
+    ],
+    [
+      ['Python', ['Backend del ABM Tool y PSO Hub', 'ABM Tool and PSO Hub backend']],
+      'FastAPI',
+      ['Pydantic', ['Validar los datos que entran a la API', 'Validating data coming into the API']],
+      'PHP',
+      ['JWT', ['Sesiones y permisos por rol', 'Sessions and role permissions']],
+      'WordPress (headless)',
+      'Node.js',
+    ],
+    'ABM Tool, PSO Hub, Meduco, Graviny',
+  ],
+  db: [
+    ['Bases de datos', 'Databases'],
+    ['Tablas, relaciones y migraciones', 'Tables, relationships and migrations'],
+    [
+      'Diseño el modelo de datos antes que las pantallas, y cada cambio queda registrado en una migración.',
+      'I design the data model before the screens, and every change is recorded in a migration.',
+    ],
+    [
+      'PostgreSQL',
+      'MySQL',
+      ['SQL', ['Consultas, reportes y migraciones', 'Queries, reports and migrations']],
+      'SQLAlchemy',
+      ['Alembic', ['Migraciones de PSO Hub', 'PSO Hub migrations']],
+      'Prisma',
+      ['Redis', ['Tareas en segundo plano de PSO Hub', 'PSO Hub background jobs']],
+      'SQL Server',
+    ],
+    'ABM Tool, PSO Hub, Meduco, Graviny, Acopio Venezuela',
+  ],
+  aiint: [
+    ['IA e integraciones', 'AI and integrations'],
+    ['Servicios externos dentro del producto', 'External services inside the product'],
+    [
+      'Modelos de IA para investigar y calificar, y conexiones con las herramientas que el equipo ya usa.',
+      'AI models for research and scoring, and connections with the tools the team already uses.',
+    ],
+    [
+      'Claude API',
+      'OpenAI API',
+      'MCP',
+      [
+        'HubSpot API',
+        ['Leer y actualizar el CRM desde mis herramientas', 'Reading and updating the CRM from my tools'],
+      ],
+      ['Google APIs', ['Calendar, Drive y Gmail en PSO Hub', 'Calendar, Drive and Gmail in PSO Hub']],
+      'REST APIs',
+    ],
+    'ABM Tool, PSO Hub, Meduco',
+  ],
+  ship: [
+    ['Pruebas y despliegue', 'Testing and deployment'],
+    ['Del cambio a producción, con controles', 'From change to production, with checks'],
+    [
+      'Cada cambio pasa por Git. Las pruebas y la compilación corren solas antes de publicar.',
+      'Every change goes through Git. Tests and builds run on their own before release.',
+    ],
+    [
+      ['Pytest', ['Más de 80 pruebas en PSO Hub', 'More than 80 tests in PSO Hub']],
+      ['Ruff', ['Estilo y errores en Python', 'Style and errors in Python']],
+      'Git',
+      ['GitHub Actions', ['Pruebas de PSO Hub y despliegue de Meduco', 'PSO Hub tests and Meduco deployment']],
+      ['Docker', ['Empaquetar el ABM Tool y PSO Hub', 'Packaging the ABM Tool and PSO Hub']],
+      'Railway',
+    ],
+    'ABM Tool, PSO Hub, Meduco, Acopio Venezuela',
+  ],
+  crm: [
+    ['CRM y RevOps', 'CRM and RevOps'],
+    ['El CRM como fuente de datos de todo el equipo', 'The CRM as the whole team’s source of data'],
+    [
+      'HubSpot es donde más trabajo: lo configuro, lo conecto y entreno a quienes lo usan.',
+      'HubSpot is where I work most: I set it up, connect it and train the people who use it.',
+    ],
+    ['HubSpot', 'Salesforce', 'Operations Hub', 'HubSpot Workflows', 'Lead scoring', 'CRM migration', 'Power BI'],
+    'Kalungi, Quash',
+  ],
+  auto: [
+    ['Automatización e integraciones', 'Automation and integrations'],
+    ['Que nadie copie datos a mano', 'No one copying data by hand'],
+    [
+      'Uso una herramienta visual cuando alcanza, y código cuando se queda corta.',
+      'I use a visual tool when it is enough, and code when it falls short.',
+    ],
+    ['n8n', 'Make', 'Zapier', 'REST APIs', 'Webhooks', 'Google Apps Script'],
+    'Kalungi, Quash, Graviny',
+  ],
+  abm: [
+    ['Prospección y ABM', 'Prospecting and ABM'],
+    ['De un mercado a una lista de personas', 'From a market to a list of people'],
+    [
+      'Con esto armo listas, completo datos y llego a quienes deciden en cada cuenta.',
+      'This is how I build lists, fill in data and reach the decision makers in each account.',
+    ],
+    ['Clay', 'Apollo', 'ZoomInfo', 'Sales Navigator', 'Mailchimp'],
+    'Kalungi, Quash',
+  ],
+  data: [
+    ['Datos e infraestructura', 'Data and infrastructure'],
+    ['Dónde viven los datos y cómo se despliega', 'Where the data lives and how it ships'],
+    [
+      'Diseño la base de datos y dejo el despliegue automático.',
+      'I design the database and set up automatic deployment.',
+    ],
+    ['PostgreSQL', 'MySQL', 'SQL Server', 'Redis', 'Docker', 'Railway', 'GitHub Actions'],
+    'ABM Tool, PSO Hub, Meduco, Acopio Venezuela',
+  ],
+  ai: [
+    ['IA', 'AI'],
+    ['IA dentro del producto, con tareas concretas', 'AI inside the product, with specific jobs'],
+    [
+      'La uso para investigar empresas y calificarlas, siempre con la fuente a la vista.',
+      'I use it to research and qualify companies, always with the source in view.',
+    ],
+    ['OpenAI API', 'Claude API', 'MCP'],
+    'ABM Tool, Meduco',
+  ],
+  web: [
+    ['Frontend y backend', 'Frontend and backend'],
+    ['Aplicaciones completas, de la pantalla a la API', 'Complete applications, from the screen to the API'],
+    [
+      'React al frente y Python o PHP detrás, según el proyecto.',
+      'React in front and Python or PHP behind, depending on the project.',
+    ],
+    ['React', 'Next.js', 'Tailwind', 'Vite', 'FastAPI', 'SQLAlchemy', 'Prisma', 'Node.js', 'WordPress (headless)'],
+    'ABM Tool, PSO Hub, Meduco, Graviny, Acopio Venezuela',
+  ],
+  lang: [
+    ['Lenguajes', 'Languages'],
+    ['Los que uso en proyectos y los que conozco', 'The ones I use in projects and the ones I know'],
+    [
+      'Python, TypeScript y SQL son los que más aparecen en lo que he construido.',
+      'Python, TypeScript and SQL show up the most in what I have built.',
+    ],
+    ['Python', 'TypeScript', 'JavaScript', 'SQL', 'PHP', 'Java', 'C', 'C++'],
+    'ABM Tool, PSO Hub, Meduco, Graviny',
+  ],
+  pm: [
+    ['Gestión de proyectos', 'Project management'],
+    ['Que todos sepan qué sigue y quién lo lleva', 'Everyone knows what is next and who owns it'],
+    [
+      'Trabajo por entregas cortas, con el avance visible para el cliente y el equipo.',
+      'I work in short deliveries, with progress visible to the client and the team.',
+    ],
+    [
+      'Agile',
+      'Scrum',
+      'Asana',
+      'Slack',
+      ['Roadmapping', ['Fases, hitos y dependencias', 'Phases, milestones and dependencies']],
+      ['Resource Planning', ['Quién hace qué, y cuándo', 'Who does what, and when']],
+    ],
+    'Kalungi',
+  ],
+};
+export const SORD = {
+  revops: ['crm', 'auto', 'abm', 'data', 'ai', 'web', 'lang', 'pm'],
+  product: ['front', 'back', 'db', 'aiint', 'ship', 'lang', 'auto', 'crm', 'abm', 'pm'],
+  'project-management': ['pm', 'report', 'tech', 'auto', 'crm', 'data', 'ai', 'web', 'lang', 'abm'],
+};
+export const USE = {
+  HubSpot: ['Etapas, lead scoring, workflows y reportes', 'Stages, lead scoring, workflows and reports'],
+  'Operations Hub': ['Sincronizar y limpiar datos', 'Syncing and cleaning data'],
+  Salesforce: ['Arquitectura e integración del CRM', 'CRM architecture and integration'],
+  'Power BI': ['Dashboards para dirección', 'Dashboards for leadership'],
+  SQL: ['Consultas para los reportes', 'Queries behind the reports'],
+  n8n: ['Flujos entre varias herramientas', 'Workflows across several tools'],
+  Make: ['Integraciones por escenarios', 'Scenario-based integrations'],
+  Zapier: ['Conexiones rápidas entre apps', 'Quick connections between apps'],
+  Webhooks: ['Avisar al CRM en el momento', 'Notifying the CRM right away'],
+  'REST APIs': ['Integraciones a medida', 'Custom integrations'],
+  'Google Apps Script': ['Automatizar hojas de cálculo y correos', 'Automating spreadsheets and emails'],
+  Python: ['Scripts de datos y el ABM Tool', 'Data scripts and the ABM Tool'],
+  Clay: ['Enriquecer empresas y contactos', 'Enriching companies and contacts'],
+  Apollo: ['Buscar contactos y correos', 'Finding contacts and emails'],
+  ZoomInfo: ['Datos de empresas', 'Company data'],
+  'Sales Navigator': ['Encontrar a quienes deciden', 'Finding the decision makers'],
+  Mailchimp: ['Campañas de email', 'Email campaigns'],
+  'HubSpot Workflows': ['Asignar, avisar y dar seguimiento', 'Assigning, alerting and following up'],
+  'Lead scoring': ['Ordenar leads y cuentas por prioridad', 'Ranking leads and accounts by priority'],
+  'CRM migration': ['Pasar datos entre CRMs sin perder orden', 'Moving data between CRMs in good order'],
+  PostgreSQL: ['ABM Tool, PSO Hub y Acopio Venezuela', 'ABM Tool, PSO Hub and Acopio Venezuela'],
+  MySQL: ['Meduco y Graviny', 'Meduco and Graviny'],
+  'SQL Server': ['Bases de datos relacionales', 'Relational databases'],
+  Redis: ['PSO Hub', 'PSO Hub'],
+  Docker: ['Empaquetar el ABM Tool', 'Packaging the ABM Tool'],
+  Railway: ['Desplegar aplicaciones y bases de datos', 'Deploying apps and databases'],
+  'GitHub Actions': ['Despliegue automático de Meduco', 'Automatic deployment for Meduco'],
+  'OpenAI API': ['Calificar y enriquecer empresas', 'Qualifying and enriching companies'],
+  'Claude API': ['Investigar empresas en el ABM Tool', 'Researching companies in the ABM Tool'],
+  MCP: ['Usar el ABM Tool y Meduco desde Claude', 'Using the ABM Tool and Meduco from Claude'],
+  React: ['La interfaz de casi todos mis proyectos', 'The interface of almost all my projects'],
+  'Next.js': ['Acopio Venezuela, de punta a punta', 'Acopio Venezuela, end to end'],
+  Tailwind: ['Estilos y sistema visual', 'Styles and visual system'],
+  Vite: ['Compilar las aplicaciones React', 'Building the React apps'],
+  FastAPI: ['Las APIs del ABM Tool y PSO Hub', 'The ABM Tool and PSO Hub APIs'],
+  SQLAlchemy: ['Modelo de datos en Python', 'Data model in Python'],
+  Prisma: ['Modelo de datos de Acopio Venezuela', 'Acopio Venezuela’s data model'],
+  'Node.js': ['Herramientas de desarrollo y compilación', 'Development and build tooling'],
+  'WordPress (headless)': ['El blog de Meduco y Graviny', 'The Meduco and Graviny blogs'],
+  TypeScript: ['Frontend del ABM Tool y PSO Hub', 'ABM Tool and PSO Hub frontends'],
+  JavaScript: ['Frontend y automatizaciones', 'Frontend and automations'],
+  PHP: ['APIs de Meduco y Graviny', 'Meduco and Graviny APIs'],
+  Java: ['Programación orientada a objetos', 'Object-oriented programming'],
+  C: ['Fundamentos y memoria', 'Fundamentals and memory'],
+  'C++': ['Estructuras de datos y algoritmos', 'Data structures and algorithms'],
+  Agile: ['Entregas cortas y revisiones', 'Short deliveries and reviews'],
+  Scrum: ['Sprints y prioridades', 'Sprints and priorities'],
+  Asana: ['Tareas, dueños y fechas', 'Tasks, owners and dates'],
+  Slack: ['Comunicación con clientes y equipo', 'Client and team communication'],
+  Git: ['Control de versiones', 'Version control'],
+};
+export const HOME = {
+  product: ['front', 'back', 'db', 'aiint', 'ship'],
+  'project-management': ['pm', 'report', 'auto', 'tech'],
+};
+export const certs = [
+  [
+    ['HubSpot: implementación y consultoría', 'HubSpot: implementation and consulting'],
+    [
+      [
+        'HubSpot Implementation for Partners',
+        ['Planificar y ejecutar una implementación completa', 'Planning and running a full implementation'],
+      ],
+      [
+        'Objectives-Based Onboarding',
+        ['Onboarding a partir de los objetivos del cliente', 'Onboarding built on the client’s goals'],
+      ],
+      [
+        'Platform Consulting',
+        ['Auditar las herramientas y detectar qué falta', 'Auditing the tech stack and finding the gaps'],
+      ],
+    ],
+  ],
+  [
+    ['HubSpot: datos e integraciones', 'HubSpot: data and integrations'],
+    [
+      ['Salesforce Integration', ['Sincronizar HubSpot y Salesforce', 'Syncing HubSpot and Salesforce']],
+      ['Data Integrations', ['Elegir la integración según los datos', 'Choosing the integration that fits the data']],
+      ['HubSpot Reporting', ['Reportes en todo el CRM', 'Reports across the CRM']],
+    ],
+  ],
+  [
+    ['HubSpot: marketing, ventas y servicio', 'HubSpot: marketing, sales and service'],
+    [
+      ['Marketing Hub Software', ['Campañas, formularios y workflows', 'Campaigns, forms and workflows']],
+      ['Sales Hub Software', ['Prospección, negocios y proceso de ventas', 'Prospecting, deals and sales process']],
+      ['Service Hub Software', ['Tickets, base de conocimiento y feedback', 'Help desk, knowledge base and feedback']],
+    ],
+  ],
+  [
+    ['Marketing y estrategia', 'Marketing and strategy'],
+    [
+      ['T2D3 Foundations', 'T2D3, 2024'],
+      ['Inbound Marketing', 'HubSpot Academy, 2023'],
+      ['Email Marketing', 'HubSpot Academy, 2022'],
+      ['Digital Marketing', 'Google, 2022'],
+      ['B2B Commercial Strategy', 'Platzi, 2020'],
+    ],
+  ],
+  [
+    ['Datos y proyectos', 'Data and projects'],
+    [
+      ['Google Project Management', 'Google, 2024'],
+      ['Google Data Analytics', 'Google, 2023'],
+      ['Power BI Data Analysis', 'Udemy, 2023'],
+    ],
+  ],
+];

@@ -1,6 +1,7 @@
 # Julio Mayaudon - Portfolio
 
-Personal portfolio built with [Astro](https://astro.build). Multi-page, bilingual (English default with a Spanish toggle), and shipped with two visual themes you can switch live: **Editorial** and **Minimal**. Ready to deploy on Railway.
+Personal portfolio built with [Astro](https://astro.build), in English and Spanish. The first screen asks which profile
+the visitor is looking for, and each profile has its own page, projects, experience and stack.
 
 ## Local development
 
@@ -9,9 +10,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321 (or just double-click `start-portafolio.bat` on Windows).
+Open http://localhost:4321 (or double-click `start-portafolio.bat` on Windows).
 
-Build and preview the production output:
+Build and run the production server:
 
 ```bash
 npm run build
@@ -21,68 +22,39 @@ npm start
 ## Pages
 
 ```
-/                 Home (hero, stats, featured projects, contact)
-/what-i-do        The three verticals: ABM & Growth, Software, Technical PM
-/projects         All projects
-/projects/<slug>  Project detail (problem, solution, architecture, results, gallery)
-/experience       Career timeline
-/stack            Tools, certifications, education
+/                              Profile selector
+/<profile>                     Profile page: about, what I do, how I work, experience, stack, contact
+/<profile>/projects            All projects
+/<profile>/projects/<project>  Case study
+/<profile>/experience          Every job
+/<profile>/stack               Tools, certifications and education
 ```
 
-## Two themes + two languages
+Profiles: `project-management`, `product` and `revops`. Spanish pages have the same addresses under `/es`.
 
-The site ships with two looks. A toggle in the top bar switches between them live, and
-the choice is remembered (localStorage). This lets you and colleagues compare both on the
-same deployed site.
+The EN / ES button saves the choice in a cookie. Without one, browsers in Spanish go to `/es`.
+Addresses from the previous version of the site redirect to the new ones (`astro.config.mjs`).
 
-- **Editorial**: serif headings, hairlines, restrained. Elegant / studio feel.
-- **Minimal**: monospace labels, squared grid, monochrome accents. Technical feel.
-
-Language works the same way (EN / ES toggle). Both are pure CSS driven by the
-`data-style` and `data-lang` attributes on `<html>`; the logic lives in `Base.astro` and
-`global.css`. When you decide on one theme to ship, you can remove the other from the
-toggle in `src/components/Nav.astro`.
-
-## Adding / editing a project
-
-Everything lives in `src/data/projects.ts`. Add an object to the `projects` array and a
-detail page is generated automatically at `/projects/<slug>`. Each project has bilingual
-`en` / `es` fields for every text.
-
-### Adding architecture diagrams, photos, and a cover
-
-Per project, create a folder under `public/`:
+## Where things are
 
 ```
-public/projects/<slug>/
-  cover.jpg          main image
-  diagram.svg        <- export your Excalidraw board as SVG here
-  gallery/shot1.png  screenshots
-  gallery/shot2.png
+src/data/profiles.js    Profiles, project cards, jobs and intro texts
+src/data/cases.js       Case studies, with their diagrams and galleries
+src/data/stack.js       Tools per category, certifications
+src/data/portrait.js    Portrait of the selector, as a grid of dots
+src/lib/render.js       Builds the HTML of every page
+src/scripts/            Selector animation, projects slider, menus and tabs
+src/styles/global.css   Base style
+src/styles/profiles.css Selector and profile pages
+public/img/             Images
 ```
 
-Then point the project at them in `src/data/projects.ts`:
+Every text is a pair: `['Español', 'English']`. A new entry in `cases.js` gets its page in the three profiles.
 
-```ts
-cover:   '/projects/meduco/cover.jpg',
-diagram: '/projects/meduco/diagram.svg',
-gallery: ['/projects/meduco/gallery/shot1.png', '/projects/meduco/gallery/shot2.png'],
-```
+Screenshots of internal tools use fictional data. Never add real client data: this repository is public.
 
-Until you set these, the page shows tasteful placeholders, so nothing ever looks broken.
-For the Excalidraw diagrams: draw the board on excalidraw.com, then File -> Export image ->
-SVG, and drop the file at the path above.
+## Deploy
 
-## Deploy on Railway
-
-Uses the Astro Node adapter (standalone), so the build produces a self-contained server at
-`dist/server/entry.mjs` that reads `HOST` and `PORT` from the environment. Railway sets
-`PORT` automatically.
-
-**Nixpacks (no Docker):** push to GitHub, then in Railway do New Project -> Deploy from
-GitHub repo. It runs `npm install` and `npm run build`; set the start command to `npm start`
-if not auto-detected. Add your domain under Settings -> Networking.
-
-**Docker:** a `Dockerfile` is included; set the Railway builder to Dockerfile.
-
-No environment variables are required to run.
+Railway builds the `Dockerfile` and deploys every push to `main`. The Astro Node adapter produces a self-contained
+server (`dist/server/entry.mjs`) that reads `HOST` and `PORT`. No other environment variables are needed. If the domain
+changes, update `site` in `astro.config.mjs`.
