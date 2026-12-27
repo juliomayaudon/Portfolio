@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, notFound } from '../lib/render.js';
+
+const { pathname, search } = Astro.url;
+const page = render(pathname);
+
+// The language someone picked with EN / ES wins; otherwise Spanish browsers get the Spanish pages.
+if (page?.lang === 'en') {
+  const saved = Astro.cookies.get('pf-lang')?.value;
+  const browser = Astro.request.headers.get('accept-language') ?? '';
+  Astro.response.headers.set('Vary', 'Accept-Language, Cookie');
+  if (saved ? saved === 'es' : /^es\b/i.test(browser)) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: page.other + search, Vary: 'Accept-Language, Cookie' },
+    });
+  }
+}
+if (!page) Astro.response.status = 404;
+---
+<Base page={page ?? notFound(pathname)} />
